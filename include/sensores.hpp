@@ -37,13 +37,10 @@ public:
     double valor() const override { return valor_; }
     std::string unidade() const override { return "bar"; }
     bool atualizar(double leitura) override {
-        // TODO ETAPA 02: validar antes de alterar o estado.
-        (void)leitura;
-        return false;
+        if (!std::isfinite(leitura) || leitura < 0 || leitura > 10) return false;
+        valor_ = leitura;
+        return true;
     }
-    bool emAlerta() const override {
-        // TODO: substituir o marcador pelo comportamento contratado.
-        return false;
-    }
+    bool emAlerta() const override { return valor_ > 8.0; }
 };
 
