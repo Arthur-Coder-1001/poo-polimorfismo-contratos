@@ -13,10 +13,7 @@ public:
         valor_ = leitura;
         return true;
     }
-    bool emAlerta() const override {
-        // TODO: substituir o marcador pelo comportamento contratado.
-        return false;
-    }
+    bool emAlerta() const override { return valor_ < 20.0; }
 };
 
 class SensorTemperatura : public Sensor {
@@ -30,10 +27,7 @@ public:
         valor_ = leitura;
         return true;
     }
-    bool emAlerta() const override {
-        // TODO: substituir o marcador pelo comportamento contratado.
-        return false;
-    }
+    bool emAlerta() const override { return valor_ > 45.0; }
 };
 
 class SensorPressao : public Sensor {
